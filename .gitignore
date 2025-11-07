@@ -1,0 +1,8 @@
+*.bin
+*.bin_0
+*.exr
+*.svn-base
+.db
+*.svn/
+*.pyc
+.vscode/
