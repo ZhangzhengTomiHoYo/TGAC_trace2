@@ -124,6 +124,10 @@ if __name__ == '__main__':
         lpips_score = ((lpips_worst_value - np.clip(np.mean(lpips_list), lpips_best_value, lpips_worst_value)) / (lpips_worst_value - lpips_best_value)) * 100
         time_score = (time_worst_value - (np.clip(np.sum(time_list), time_best_value, time_worst_value))) / (time_worst_value - time_best_value) * 100
         compression_score = (compression_worst_value - np.clip(model_size / data_size, compression_best_value, compression_worst_value)) / (compression_worst_value - compression_best_value) * 100
+        # 新增：打印实际平均指标
+        print(f"实际平均PSNR: {np.mean(psnr_list):.4f} dB")
+        print(f"实际平均SSIM: {np.mean(ssim_list):.4f}")
+        print(f"实际平均LPIPS: {np.mean(lpips_list):.4f}")
         weighted_score = 0.05 * psnr_score + 0.05 * ssim_score + 0.05 * lpips_score + 0.2 * compression_score + 0.15 * time_score
 
         print(f"tgac&yinqin&final:{weighted_score}",flush=True)
