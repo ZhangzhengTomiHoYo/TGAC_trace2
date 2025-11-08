@@ -10,11 +10,24 @@ import json
 
 from ExampleModel import ExampleModel
 import Utils
-
+import logging
+import time
 def parse_times(time_str):
     return int(time_str) / 100.0
 
 def main():
+    # 配置日志：设置级别为INFO，输出到控制台
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(levelname)s - %(message)s'
+    )
+    print("--------------------------Train Log Start----------------------------------")
+    logging.info("Starting training process...")  # 此时会正常打印
+     # 新增：记录训练开始时间
+    start_time = time.time()
+    start_local_time = time.localtime(start_time)
+    print(f"训练开始时间: {time.strftime('%Y-%m-%d %H:%M:%S', start_local_time)}")
+    print("--------------------------Train Start!-------------------------------------")
     parser = argparse.ArgumentParser()
     parser.add_argument("--iterations", type=int, default=10000)
     parser.add_argument("--batch_size", type=int, default=2000)
@@ -200,6 +213,21 @@ def main():
     print(f"SSIM of all lightmaps: {np.mean(total_ssim)}")
     print(f"LPIPS of all lightmaps: {np.mean(total_lpips)}")
     print("-----------------------------------------")
+
+    print("--------------------------Train Log Start----------------------------------")   
+    # 新增：计算并打印总训练时间
+    end_time = time.time()
+    end_local_time = time.localtime(end_time)
+    total_seconds = int(end_time - start_time)
+    
+    # 转换为小时、分钟、秒
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    seconds = total_seconds % 60
+    
+    print(f"训练结束时间: {time.strftime('%Y-%m-%d %H:%M:%S', end_local_time)}")
+    print(f"总训练时间: {hours}小时{minutes}分钟{seconds}秒")
+    print("--------------------------Train End!---------------------------------------")
     
 if __name__ == "__main__":
     main()
