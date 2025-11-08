@@ -2,6 +2,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+class Sin(nn.Module):
+    def forward(self, input: torch.Tensor) -> torch.Tensor:
+        return torch.sin(input)
+
 class ExampleModel(nn.Module):
     def __init__(self, input_dim = 6, output_dim = 3, hidden_dim = 256):
         super(ExampleModel, self).__init__()
@@ -9,17 +13,17 @@ class ExampleModel(nn.Module):
         self.featuremap = torch.nn.Parameter(torch.empty((1, 3, 32, 32), dtype=torch.float32, requires_grad=True))
         self.model = nn.Sequential(
             nn.Linear(input_dim, hidden_dim), 
-            nn.ReLU(),
+            Sin(),
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
+            Sin(),
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
+            Sin(),
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
+            Sin(),
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
+            Sin(),
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
+            Sin(),
             nn.Linear(hidden_dim, output_dim),
         )
         with torch.no_grad():
