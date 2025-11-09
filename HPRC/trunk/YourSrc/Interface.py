@@ -16,6 +16,7 @@ class BasicInterface:
             for param in self.model.parameters():
                 param_size = param.numel()
                 param_data = params_array[param_idx:param_idx + param_size]
+                print(f"Loading parameter of shape {param.shape} from index {param_idx} to {param_idx + param_size}, param_size: {param_size}")
                 param.data = torch.from_numpy(param_data.reshape(param.shape))
                 param_idx += param_size
         self.model.eval()

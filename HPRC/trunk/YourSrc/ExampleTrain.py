@@ -82,7 +82,7 @@ def main():
         mask_data = np.concatenate(mask_in_different_time, axis=0).reshape(time_count, resolution['height'], resolution['width'])
 
         # 初始化模型
-        model = ExampleModel(input_dim=6, output_dim=3, hidden_dim=args.hidden_dim).to(device)
+        model = ExampleModel(input_dim=9, output_dim=3, hidden_dim=args.hidden_dim).to(device)
         criterion = nn.MSELoss()
         optimizer = optim.Adam(model.parameters(), lr=args.lr)
 
@@ -206,6 +206,7 @@ def main():
                     for i, c in enumerate(channels)
                 })
                 exr.close()
+        # break  # 仅训练一个lightmap以测试代码流程，删除此行以训练所有lightmap
             
     # 打印整个数据集的指标
     print(f"metrics of total data set ---------------")        
